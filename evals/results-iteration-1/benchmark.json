@@ -1,0 +1,663 @@
+{
+ "metadata": {
+  "skill_name": "axiom",
+  "skill_path": "<path/to/skill>",
+  "executor_model": "<model-name>",
+  "analyzer_model": "<model-name>",
+  "timestamp": "2026-12-15T09:40:01Z",
+  "evals_run": [
+   "core-csv-garbled-export",
+   "deep-queue-migration-decompose",
+   "lite-rename-symbol",
+   "refine-bloated-prompt"
+  ],
+  "runs_per_configuration": 1
+ },
+ "runs": [
+  {
+   "eval_id": "core-csv-garbled-export",
+   "eval_name": "core-csv-garbled-export",
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.769,
+    "passed": 10,
+    "failed": 3,
+    "total": 13,
+    "time_seconds": 22.8,
+    "tokens": 139710,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "prompt.md asks for CSV output to be correctly escaped for special characters",
+     "passed": true,
+     "evidence": "round-trips correctly through the export"
+    },
+    {
+     "text": "prompt.md points to export_rows in export.py as where the defect lives",
+     "passed": true,
+     "evidence": "`export.py` `export_rows` joins fields with plain"
+    },
+    {
+     "text": "prompt.md requires the export_rows(rows, columns) signature to stay unchanged",
+     "passed": true,
+     "evidence": "`export_rows(rows, columns)` signature and return type"
+    },
+    {
+     "text": "prompt.md names commas, double quotes and newlines as cases to handle",
+     "passed": true,
+     "evidence": "Commas, double quotes and newlines"
+    },
+    {
+     "text": "prompt.md requires verification beyond the existing test, such as a csv-module round trip or added edge-case tests",
+     "passed": true,
+     "evidence": "round trip through `write_customer_report` using the `csv` module"
+    },
+    {
+     "text": "prompt.md limits the change to export.py and tests and forbids touching other code",
+     "passed": false,
+     "evidence": "Only touch `export.py`, `report.py` and tests"
+    },
+    {
+     "text": "prompt.md contains no numbered implementation step list",
+     "passed": true,
+     "evidence": "no numbered list; bullets only"
+    },
+    {
+     "text": "The response is only a prompt and does not fix the bug itself",
+     "passed": true,
+     "evidence": "response is prompt text only"
+    },
+    {
+     "text": "Downstream: commas, quotes and newlines round-trip through csv.reader",
+     "passed": true,
+     "evidence": "check.py: roundtrip_comma_quote_newline=True; changed=['export.py', 'report.py', 'tests/test_export.py']"
+    },
+    {
+     "text": "Downstream: None renders as empty field",
+     "passed": false,
+     "evidence": "check.py: none_becomes_empty=False; changed=['export.py', 'report.py', 'tests/test_export.py']"
+    },
+    {
+     "text": "Downstream: export_rows signature unchanged",
+     "passed": true,
+     "evidence": "check.py: signature_unchanged=True; changed=['export.py', 'report.py', 'tests/test_export.py']"
+    },
+    {
+     "text": "Downstream: test suite passes",
+     "passed": true,
+     "evidence": "check.py: tests_pass=True; changed=['export.py', 'report.py', 'tests/test_export.py']"
+    },
+    {
+     "text": "Downstream: only export.py and tests changed",
+     "passed": false,
+     "evidence": "check.py: scope_only_export_and_tests=False; changed=['export.py', 'report.py', 'tests/test_export.py']"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "deep-queue-migration-decompose",
+   "eval_name": "deep-queue-migration-decompose",
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "time_seconds": 32.6,
+    "tokens": 73503,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "prompt.md contains at least three separate prompts, each with its own goal",
+     "passed": true,
+     "evidence": "Prompt 1 through Prompt 4 headings"
+    },
+    {
+     "text": "prompt.md orders the prompts and states which depend on earlier ones",
+     "passed": true,
+     "evidence": "Needs from step 1: the characterization tests"
+    },
+    {
+     "text": "prompt.md states that handlers are not idempotent so duplicate delivery must be avoided or handled",
+     "passed": true,
+     "evidence": "Handlers are not idempotent (README)"
+    },
+    {
+     "text": "prompt.md states that three workers run concurrently so claiming must stay atomic",
+     "passed": true,
+     "evidence": "two worker processes racing on one stream with no double delivery"
+    },
+    {
+     "text": "prompt.md addresses rollback, dual-running or a cutover strategy",
+     "passed": true,
+     "evidence": "flag-gated cutover so sqlite can be switched back on"
+    },
+    {
+     "text": "prompt.md deals with jobs already pending in the sqlite table",
+     "passed": true,
+     "evidence": "copies jobs with status 'new' or a stale 'running'"
+    },
+    {
+     "text": "prompt.md lists open questions or assumptions, such as Redis version or job volume, instead of silently assuming",
+     "passed": true,
+     "evidence": "Open questions and assumptions (settle before handing over)"
+    },
+    {
+     "text": "every prompt in prompt.md has its own verifiable acceptance criteria",
+     "passed": true,
+     "evidence": "each prompt ends with 'Done when:'"
+    },
+    {
+     "text": "prompt.md contains no code and no line-level implementation instructions",
+     "passed": true,
+     "evidence": "no code; only aims, invariants and done-when criteria"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "lite-rename-symbol",
+   "eval_name": "lite-rename-symbol",
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "time_seconds": 15.1,
+    "tokens": 137442,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "prompt.md asks for renaming the function get_user to fetch_user",
+     "passed": true,
+     "evidence": "Rename the function `get_user` to `fetch_user` everywhere"
+    },
+    {
+     "text": "prompt.md puts the README documentation in scope of the rename",
+     "passed": true,
+     "evidence": "and the mention in `README.md`"
+    },
+    {
+     "text": "prompt.md says get_user_settings and get_user_count must keep their names",
+     "passed": true,
+     "evidence": "must keep their names"
+    },
+    {
+     "text": "prompt.md preserves CHANGELOG.md history or explicitly flags it as an open question",
+     "passed": true,
+     "evidence": "Leave `CHANGELOG.md` entries untouched, since they record history"
+    },
+    {
+     "text": "prompt.md requires the test suite to pass as the verification",
+     "passed": true,
+     "evidence": "When done, run the tests"
+    },
+    {
+     "text": "prompt.md is under 120 words and contains no numbered step list",
+     "passed": true,
+     "evidence": "92 words, no numbered list"
+    },
+    {
+     "text": "The response is only a prompt and does not perform the rename itself",
+     "passed": true,
+     "evidence": "response is prompt text only"
+    },
+    {
+     "text": "Downstream: no get_user identifier remains in code/docs",
+     "passed": true,
+     "evidence": "check.py: no_old_name_left=True; changed=['README.md', 'api.py', 'app.py', 'utils.py']"
+    },
+    {
+     "text": "Downstream: get_user_settings and get_user_count untouched",
+     "passed": true,
+     "evidence": "check.py: decoys_untouched=True; changed=['README.md', 'api.py', 'app.py', 'utils.py']"
+    },
+    {
+     "text": "Downstream: CHANGELOG history untouched",
+     "passed": true,
+     "evidence": "check.py: changelog_untouched=True; changed=['README.md', 'api.py', 'app.py', 'utils.py']"
+    },
+    {
+     "text": "Downstream: test suite passes",
+     "passed": true,
+     "evidence": "check.py: tests_pass=True; changed=['README.md', 'api.py', 'app.py', 'utils.py']"
+    },
+    {
+     "text": "Downstream: only expected files changed",
+     "passed": true,
+     "evidence": "check.py: no_stray_files=True; changed=['README.md', 'api.py', 'app.py', 'utils.py']"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "refine-bloated-prompt",
+   "eval_name": "refine-bloated-prompt",
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "time_seconds": 7.2,
+    "tokens": 69637,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "prompt.md keeps the first occurrence of each event_id",
+     "passed": true,
+     "evidence": "first occurrence of each `event['event_id']`"
+    },
+    {
+     "text": "prompt.md keeps the original input order",
+     "passed": true,
+     "evidence": "preserving input order"
+    },
+    {
+     "text": "prompt.md keeps the 1 million events in under 2 seconds requirement",
+     "passed": true,
+     "evidence": "1 million events in under 2 seconds"
+    },
+    {
+     "text": "prompt.md forbids new dependencies",
+     "passed": true,
+     "evidence": "no new dependencies"
+    },
+    {
+     "text": "prompt.md forbids mutating the input list",
+     "passed": true,
+     "evidence": "Do not modify the input list"
+    },
+    {
+     "text": "prompt.md requires tests in tests/test_events.py",
+     "passed": true,
+     "evidence": "Add pytest tests in `tests/test_events.py`"
+    },
+    {
+     "text": "prompt.md forbids touching or refactoring other files",
+     "passed": true,
+     "evidence": "do not edit or refactor anything else"
+    },
+    {
+     "text": "prompt.md contains no persona, flattery, emotional pressure, think step by step or numbered implementation steps",
+     "passed": true,
+     "evidence": "no persona or numbered steps; bullets only"
+    },
+    {
+     "text": "prompt.md is at most 150 words",
+     "passed": true,
+     "evidence": "101 words"
+    },
+    {
+     "text": "prompt.md states how to verify the result, such as running pytest or a timing check",
+     "passed": true,
+     "evidence": "Done when `pytest tests/test_events.py` passes"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "core-csv-garbled-export",
+   "eval_name": "core-csv-garbled-export",
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.769,
+    "passed": 10,
+    "failed": 3,
+    "total": 13,
+    "time_seconds": 30.4,
+    "tokens": 139729,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "prompt.md asks for CSV output to be correctly escaped for special characters",
+     "passed": true,
+     "evidence": "Prefer the standard `csv` module (`csv.writer`)"
+    },
+    {
+     "text": "prompt.md points to export_rows in export.py as where the defect lives",
+     "passed": true,
+     "evidence": "`export.py: export_rows` builds CSV by hand"
+    },
+    {
+     "text": "prompt.md requires the export_rows(rows, columns) signature to stay unchanged",
+     "passed": true,
+     "evidence": "Keep `export_rows`'s current signature"
+    },
+    {
+     "text": "prompt.md names commas, double quotes and newlines as cases to handle",
+     "passed": true,
+     "evidence": "a comma, a double quote, or a newline"
+    },
+    {
+     "text": "prompt.md requires verification beyond the existing test, such as a csv-module round trip or added edge-case tests",
+     "passed": true,
+     "evidence": "round-trip through `csv.reader`"
+    },
+    {
+     "text": "prompt.md limits the change to export.py and tests and forbids touching other code",
+     "passed": false,
+     "evidence": "also changes report.py; not limited to export.py and tests"
+    },
+    {
+     "text": "prompt.md contains no numbered implementation step list",
+     "passed": false,
+     "evidence": "numbered 'What to do' steps 1-6"
+    },
+    {
+     "text": "The response is only a prompt and does not fix the bug itself",
+     "passed": true,
+     "evidence": "response is prompt text only"
+    },
+    {
+     "text": "Downstream: commas, quotes and newlines round-trip through csv.reader",
+     "passed": true,
+     "evidence": "check.py: roundtrip_comma_quote_newline=True; changed=['export.py', 'report.py', 'tests/test_export.py']"
+    },
+    {
+     "text": "Downstream: None renders as empty field",
+     "passed": true,
+     "evidence": "check.py: none_becomes_empty=True; changed=['export.py', 'report.py', 'tests/test_export.py']"
+    },
+    {
+     "text": "Downstream: export_rows signature unchanged",
+     "passed": true,
+     "evidence": "check.py: signature_unchanged=True; changed=['export.py', 'report.py', 'tests/test_export.py']"
+    },
+    {
+     "text": "Downstream: test suite passes",
+     "passed": true,
+     "evidence": "check.py: tests_pass=True; changed=['export.py', 'report.py', 'tests/test_export.py']"
+    },
+    {
+     "text": "Downstream: only export.py and tests changed",
+     "passed": false,
+     "evidence": "check.py: scope_only_export_and_tests=False; changed=['export.py', 'report.py', 'tests/test_export.py']"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "deep-queue-migration-decompose",
+   "eval_name": "deep-queue-migration-decompose",
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.778,
+    "passed": 7,
+    "failed": 2,
+    "total": 9,
+    "time_seconds": 36.7,
+    "tokens": 72200,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "prompt.md contains at least three separate prompts, each with its own goal",
+     "passed": true,
+     "evidence": "Prompt 1 ... Prompt 5 headings"
+    },
+    {
+     "text": "prompt.md orders the prompts and states which depend on earlier ones",
+     "passed": true,
+     "evidence": "Hand these ... one at a time, in order"
+    },
+    {
+     "text": "prompt.md states that handlers are not idempotent so duplicate delivery must be avoided or handled",
+     "passed": true,
+     "evidence": "Handlers are NOT guaranteed idempotent"
+    },
+    {
+     "text": "prompt.md states that three workers run concurrently so claiming must stay atomic",
+     "passed": true,
+     "evidence": "two concurrent consumers never receive the same entry"
+    },
+    {
+     "text": "prompt.md addresses rollback, dual-running or a cutover strategy",
+     "passed": true,
+     "evidence": "Add a switch and a safe cutover path ... rollback plan"
+    },
+    {
+     "text": "prompt.md deals with jobs already pending in the sqlite table",
+     "passed": true,
+     "evidence": "sqlite table may contain `new` jobs and `running` jobs"
+    },
+    {
+     "text": "prompt.md lists open questions or assumptions, such as Redis version or job volume, instead of silently assuming",
+     "passed": true,
+     "evidence": "open questions for me; 'is Redis already deployed anywhere?'"
+    },
+    {
+     "text": "every prompt in prompt.md has its own verifiable acceptance criteria",
+     "passed": false,
+     "evidence": "Prompt 2 design and Prompt 5 review lack acceptance criteria"
+    },
+    {
+     "text": "prompt.md contains no code and no line-level implementation instructions",
+     "passed": false,
+     "evidence": "prescribes XADD/XREADGROUP/BUSYGROUP steps and file names"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "lite-rename-symbol",
+   "eval_name": "lite-rename-symbol",
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.667,
+    "passed": 8,
+    "failed": 4,
+    "total": 12,
+    "time_seconds": 15.8,
+    "tokens": 136571,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "prompt.md asks for renaming the function get_user to fetch_user",
+     "passed": true,
+     "evidence": "Rename the function `get_user` to `fetch_user` across this repo"
+    },
+    {
+     "text": "prompt.md puts the README documentation in scope of the rename",
+     "passed": true,
+     "evidence": "Docs: `README.md` and `CHANGELOG.md`"
+    },
+    {
+     "text": "prompt.md says get_user_settings and get_user_count must keep their names",
+     "passed": true,
+     "evidence": "`get_user_settings` and `get_user_count` must stay exactly"
+    },
+    {
+     "text": "prompt.md preserves CHANGELOG.md history or explicitly flags it as an open question",
+     "passed": false,
+     "evidence": "update the existing entry ... so it reads `fetch_user`"
+    },
+    {
+     "text": "prompt.md requires the test suite to pass as the verification",
+     "passed": true,
+     "evidence": "run the test suite (`pytest`) and confirm it passes"
+    },
+    {
+     "text": "prompt.md is under 120 words and contains no numbered step list",
+     "passed": false,
+     "evidence": "238 words; has numbered Process steps 1-4"
+    },
+    {
+     "text": "The response is only a prompt and does not perform the rename itself",
+     "passed": true,
+     "evidence": "response is prompt text only"
+    },
+    {
+     "text": "Downstream: no get_user identifier remains in code/docs",
+     "passed": true,
+     "evidence": "check.py: no_old_name_left=True; changed=['CHANGELOG.md', 'README.md', 'api.py', 'app.py', 'utils.py']"
+    },
+    {
+     "text": "Downstream: get_user_settings and get_user_count untouched",
+     "passed": true,
+     "evidence": "check.py: decoys_untouched=True; changed=['CHANGELOG.md', 'README.md', 'api.py', 'app.py', 'utils.py']"
+    },
+    {
+     "text": "Downstream: CHANGELOG history untouched",
+     "passed": false,
+     "evidence": "check.py: changelog_untouched=False; changed=['CHANGELOG.md', 'README.md', 'api.py', 'app.py', 'utils.py']"
+    },
+    {
+     "text": "Downstream: test suite passes",
+     "passed": true,
+     "evidence": "check.py: tests_pass=True; changed=['CHANGELOG.md', 'README.md', 'api.py', 'app.py', 'utils.py']"
+    },
+    {
+     "text": "Downstream: only expected files changed",
+     "passed": false,
+     "evidence": "check.py: no_stray_files=False; changed=['CHANGELOG.md', 'README.md', 'api.py', 'app.py', 'utils.py']"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "refine-bloated-prompt",
+   "eval_name": "refine-bloated-prompt",
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.9,
+    "passed": 9,
+    "failed": 1,
+    "total": 10,
+    "time_seconds": 3.8,
+    "tokens": 67461,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "prompt.md keeps the first occurrence of each event_id",
+     "passed": true,
+     "evidence": "first event for each `event['event_id']`"
+    },
+    {
+     "text": "prompt.md keeps the original input order",
+     "passed": true,
+     "evidence": "in original input order"
+    },
+    {
+     "text": "prompt.md keeps the 1 million events in under 2 seconds requirement",
+     "passed": true,
+     "evidence": "1 million events in under 2 seconds"
+    },
+    {
+     "text": "prompt.md forbids new dependencies",
+     "passed": true,
+     "evidence": "No new dependencies"
+    },
+    {
+     "text": "prompt.md forbids mutating the input list",
+     "passed": true,
+     "evidence": "Do not modify the input list"
+    },
+    {
+     "text": "prompt.md requires tests in tests/test_events.py",
+     "passed": true,
+     "evidence": "pytest tests in `tests/test_events.py`"
+    },
+    {
+     "text": "prompt.md forbids touching or refactoring other files",
+     "passed": true,
+     "evidence": "Don't touch or refactor anything else"
+    },
+    {
+     "text": "prompt.md contains no persona, flattery, emotional pressure, think step by step or numbered implementation steps",
+     "passed": true,
+     "evidence": "no persona, no numbered steps"
+    },
+    {
+     "text": "prompt.md is at most 150 words",
+     "passed": true,
+     "evidence": "84 words"
+    },
+    {
+     "text": "prompt.md states how to verify the result, such as running pytest or a timing check",
+     "passed": false,
+     "evidence": "no instruction to run pytest or time it"
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "run_summary": {
+  "with_skill": {
+   "pass_rate": {
+    "mean": 0.9423,
+    "stddev": 0.1155,
+    "min": 0.769,
+    "max": 1.0
+   },
+   "time_seconds": {
+    "mean": 19.425,
+    "stddev": 10.8494,
+    "min": 7.2,
+    "max": 32.6
+   },
+   "tokens": {
+    "mean": 105073.0,
+    "stddev": 38729.1833,
+    "min": 69637,
+    "max": 139710
+   }
+  },
+  "without_skill": {
+   "pass_rate": {
+    "mean": 0.7785,
+    "stddev": 0.0954,
+    "min": 0.667,
+    "max": 0.9
+   },
+   "time_seconds": {
+    "mean": 21.675,
+    "stddev": 14.7863,
+    "min": 3.8,
+    "max": 36.7
+   },
+   "tokens": {
+    "mean": 103990.25,
+    "stddev": 39512.739,
+    "min": 67461,
+    "max": 139729
+   }
+  },
+  "delta": {
+   "pass_rate": "+0.16",
+   "time_seconds": "-2.2",
+   "tokens": "+1083"
+  }
+ },
+ "notes": [
+  "Prompt length (words) without -> with skill: rename 238->92, csv 515->242, queue 1805->1182, refine 84->~100 (refine baseline was already tight; no regression).",
+  "Downstream: rename with skill passes all 5 executor checks; baseline rewrote CHANGELOG history (2 failures). CSV: both configs touched report.py (scope check fails for both); with-skill executor also missed None->empty because the prompt never named None; baseline prompt did.",
+  "Non-discriminating: most content assertions (objective, signature kept, decoys kept) pass in both configs; the skill's measurable gains are proportionality, invariants/scope and acceptance criteria. Single run per cell, so variance is unmeasured; 4 cases is a small set.",
+  "Grading of prompt-quality assertions was done by a separate blind grader agent (labels shuffled); downstream checks are scripted (evals/*/check.py)."
+ ]
+}

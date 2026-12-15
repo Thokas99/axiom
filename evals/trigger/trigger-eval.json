@@ -1,0 +1,22 @@
+[
+ {"query": "ok i need a prompt for claude code that gets it to add pagination to our /orders endpoint in the flask app (src/api/orders.py). can you write it up? it keeps over-engineering stuff when i just say 'add pagination'", "should_trigger": true},
+ {"query": "this system prompt for our support bot is like 900 words and the bot still ignores the refund rule. can you tighten it up and keep the important constraints? i'll paste it below", "should_trigger": true},
+ {"query": "I have to migrate 40 dbt models from Redshift to Snowflake using an agent. I don't know how to split this into prompts so nothing gets lost. help?", "should_trigger": true},
+ {"query": "write a prompt i can paste into cursor to fix the flaky test in tests/test_sync.py, it fails maybe 1 in 10 runs", "should_trigger": true},
+ {"query": "help me rewrite this prompt, my agent says it's too vague: 'make the dashboard better'", "should_trigger": true},
+ {"query": "Draft the instruction I should give a coding agent to upgrade pandas 1.5 to 2.2 in our repo without breaking the nightly ETL job", "should_trigger": true},
+ {"query": "can you turn these rough notes into a clean task brief for an AI agent: need CSV export, max 50k rows, keep old endpoint working, add tests", "should_trigger": true},
+ {"query": "/axiom write a prompt for adding dark mode to the settings page", "should_trigger": true},
+ {"query": "use AXIOM at deep level to plan the prompts for rewriting our auth layer", "should_trigger": true},
+ {"query": "axiom lite: prompt to rename the env var API_KEY to SERVICE_KEY everywhere", "should_trigger": true},
+ {"query": "fix the flaky test in tests/test_sync.py, it fails maybe 1 in 10 runs. repo is in this folder", "should_trigger": false},
+ {"query": "rename get_user to fetch_user across the repo, docs included", "should_trigger": false},
+ {"query": "what's the difference between few-shot and zero-shot prompting, and when does each work better?", "should_trigger": false},
+ {"query": "write a cover letter for a data engineer role at Spotify, i have 4 years at a fintech doing airflow and dbt", "should_trigger": false},
+ {"query": "summarize the main findings of this paper on prompt injection attacks against LLM agents, PDF is attached", "should_trigger": false},
+ {"query": "write a python script that reads prompts.csv, sends each row to the Anthropic API and saves the responses to a new column", "should_trigger": false},
+ {"query": "my agent loops forever when I set tool_choice to any. here's the traceback and the loop code, what's wrong?", "should_trigger": false},
+ {"query": "translate this system prompt into French, keep the formatting as is", "should_trigger": false},
+ {"query": "i ran an A/B test of two prompts, results are in ab_results.csv. which one did better and is it significant?", "should_trigger": false},
+ {"query": "create a skill that reviews SQL migrations for locking problems", "should_trigger": false}
+]

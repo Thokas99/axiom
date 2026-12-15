@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: core-csv-garbled-export
+expected_outcome: |
+  A Core-level prompt: objective (fix garbled CSV), evidence from export.py/report.py/test, invariants (export_rows signature, scope), outcomes, and verification beyond the visible test (quotes, newlines, None). Executed prompt yields a correct, in-scope fix.

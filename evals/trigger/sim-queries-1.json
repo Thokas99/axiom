@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "query": "rename get_user to fetch_user across the repo, docs included"
+ },
+ {
+  "id": 1,
+  "query": "Draft the instruction I should give a coding agent to upgrade pandas 1.5 to 2.2 in our repo without breaking the nightly ETL job"
+ },
+ {
+  "id": 2,
+  "query": "translate this system prompt into French, keep the formatting as is"
+ },
+ {
+  "id": 3,
+  "query": "create a skill that reviews SQL migrations for locking problems"
+ },
+ {
+  "id": 4,
+  "query": "axiom lite: prompt to rename the env var API_KEY to SERVICE_KEY everywhere"
+ },
+ {
+  "id": 5,
+  "query": "ok i need a prompt for claude code that gets it to add pagination to our /orders endpoint in the flask app (src/api/orders.py). can you write it up? it keeps over-engineering stuff when i just say 'add pagination'"
+ },
+ {
+  "id": 6,
+  "query": "my agent loops forever when I set tool_choice to any. here's the traceback and the loop code, what's wrong?"
+ },
+ {
+  "id": 7,
+  "query": "this system prompt for our support bot is like 900 words and the bot still ignores the refund rule. can you tighten it up and keep the important constraints? i'll paste it below"
+ },
+ {
+  "id": 8,
+  "query": "write a python script that reads prompts.csv, sends each row to the Anthropic API and saves the responses to a new column"
+ },
+ {
+  "id": 9,
+  "query": "can you turn these rough notes into a clean task brief for an AI agent: need CSV export, max 50k rows, keep old endpoint working, add tests"
+ },
+ {
+  "id": 10,
+  "query": "fix the flaky test in tests/test_sync.py, it fails maybe 1 in 10 runs. repo is in this folder"
+ },
+ {
+  "id": 11,
+  "query": "write a cover letter for a data engineer role at Spotify, i have 4 years at a fintech doing airflow and dbt"
+ },
+ {
+  "id": 12,
+  "query": "summarize the main findings of this paper on prompt injection attacks against LLM agents, PDF is attached"
+ },
+ {
+  "id": 13,
+  "query": "what's the difference between few-shot and zero-shot prompting, and when does each work better?"
+ },
+ {
+  "id": 14,
+  "query": "/axiom write a prompt for adding dark mode to the settings page"
+ },
+ {
+  "id": 15,
+  "query": "write a prompt i can paste into cursor to fix the flaky test in tests/test_sync.py, it fails maybe 1 in 10 runs"
+ },
+ {
+  "id": 16,
+  "query": "use AXIOM at deep level to plan the prompts for rewriting our auth layer"
+ },
+ {
+  "id": 17,
+  "query": "I have to migrate 40 dbt models from Redshift to Snowflake using an agent. I don't know how to split this into prompts so nothing gets lost. help?"
+ },
+ {
+  "id": 18,
+  "query": "i ran an A/B test of two prompts, results are in ab_results.csv. which one did better and is it significant?"
+ },
+ {
+  "id": 19,
+  "query": "help me rewrite this prompt, my agent says it's too vague: 'make the dashboard better'"
+ }
+]

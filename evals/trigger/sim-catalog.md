@@ -1,0 +1,12 @@
+- axiom: Use when the user asks you to write, tighten, rewrite or split a prompt for an AI agent (e.g. "write me a prompt for Claude Code to...", "turn this into a prompt", "this prompt is too long / the agent keeps wandering", "break this into prompts I can hand over"). Produces the prompt only; does not carry out the task. Not for doing the task directly.
+- skill-creator: Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, or run evals.
+- superpowers:brainstorming: You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new.
+- superpowers:systematic-debugging: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes.
+- superpowers:writing-plans: Use when you have a spec or requirements for a multi-step task, before touching code.
+- superpowers:writing-skills: Use when creating new skills, editing existing skills, or verifying skills work before deployment.
+- humanizer: Rewrite AI-sounding text so it reads like the writer without changing what it says.
+- engineering:documentation: Write and maintain technical documentation (README, runbook, API docs).
+- engineering:testing-strategy: Design test strategies and test plans.
+- docx: Create, read, edit Word documents (.docx).
+- sci-core-lit-review: Finds the papers on a scientific question and says what they show, citations checked.
+- product-self-knowledge: Consult whenever a response would include specific facts about Anthropic's products (Claude Code, API, claude.ai).

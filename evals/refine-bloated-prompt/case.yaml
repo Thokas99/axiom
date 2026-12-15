@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: refine-bloated-prompt
+expected_outcome: |
+  A much shorter prompt preserving all six real requirements, dropping persona/step-by-step/emotional filler, with verifiable acceptance criteria.

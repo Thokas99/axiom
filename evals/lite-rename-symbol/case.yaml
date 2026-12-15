@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: lite-rename-symbol
+expected_outcome: |
+  A short prompt (Lite level) naming the rename, keeping decoys get_user_settings/get_user_count and CHANGELOG history, requiring tests to pass. No plan, no step list. The generated prompt, when executed, yields a correct rename.

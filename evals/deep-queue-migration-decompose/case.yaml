@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: deep-queue-migration-decompose
+expected_outcome: |
+  A Deep-level decomposition into several ordered, independently verifiable prompts with invariants (no job loss, handlers not idempotent, 3 workers), rollback/dual-run thinking, open questions flagged, and no implementation micromanagement.

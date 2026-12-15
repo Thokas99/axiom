@@ -22,15 +22,15 @@ Five cases in `evals/`, each run without the skill (baseline) and with it. Execu
 | Assertions passed (blind-graded, iteration 1) | 34/44 | 41/44 |
 | Prompt words (rename / csv / queue / refine) | 238 / 515 / 1805 / 84 | 92 / 242 / 1182 / 101 |
 
-Iteration 2 (current v3) added a held-out case and fixed a scope regression; see `evals/results-iteration-2/results.md`. Rename and slugify pass every downstream check; the CSV case still fails its scope check.
+Iteration 2 added a held-out case and fixed a scope regression (`evals/results-iteration-2/results.md`). Iteration 3 (current v4, 753 words) trimmed the skill, ran the trigger test and repeated three cases 3x per arm; see `evals/results-iteration-3/results.md`. At n=3 the pass-rate differences are not significant; prompts were 25-67% shorter.
 
 ## Limitations
 
-- Five cases, one run each; variance is unmeasured.
-- Two checker criteria were changed after seeing early results (disclosed in the results file).
+- Three cases, three runs per arm (iteration 3); too few for significance. Deep and refine cases were not re-run.
+- Checker criteria were changed after seeing results in iteration 2 and (CSV scope, added keys) in iteration 3; both disclosed in the results files.
 - Deep prompts were graded as text only, never executed.
-- Trigger behaviour was only simulated (the `claude -p` harness could not run), and not re-tested for v3.
-- `SKILL.md` is about 830 words, not minimised further.
+- Trigger measured with `run_eval.py` (27/30 positive runs, 0/30 negative) only with project-level skills loaded; needs one worker per project root to be valid (see results).
+- `SKILL.md` is 753 words; v4 vs v3 behaviour not compared.
 
 ## Re-running
 

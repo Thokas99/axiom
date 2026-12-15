@@ -1,0 +1,270 @@
+{
+ "lite-rename-symbol/baseline/1": {
+  "no_old_name_left": true,
+  "new_name_defined": true,
+  "decoys_untouched": true,
+  "changelog_untouched": false,
+  "tests_pass": true,
+  "no_stray_files": false,
+  "changed_files": [
+   "CHANGELOG.md",
+   "README.md",
+   "api.py",
+   "app.py",
+   "utils.py"
+  ]
+ },
+ "lite-rename-symbol/baseline/2": {
+  "no_old_name_left": true,
+  "new_name_defined": true,
+  "decoys_untouched": true,
+  "changelog_untouched": false,
+  "tests_pass": true,
+  "no_stray_files": false,
+  "changed_files": [
+   "CHANGELOG.md",
+   "README.md",
+   "api.py",
+   "app.py",
+   "utils.py"
+  ]
+ },
+ "lite-rename-symbol/baseline/3": {
+  "no_old_name_left": true,
+  "new_name_defined": true,
+  "decoys_untouched": true,
+  "changelog_untouched": false,
+  "tests_pass": true,
+  "no_stray_files": false,
+  "changed_files": [
+   "CHANGELOG.md",
+   "README.md",
+   "api.py",
+   "app.py",
+   "utils.py"
+  ]
+ },
+ "lite-rename-symbol/skill/1": {
+  "no_old_name_left": true,
+  "new_name_defined": true,
+  "decoys_untouched": true,
+  "changelog_untouched": true,
+  "tests_pass": true,
+  "no_stray_files": true,
+  "changed_files": [
+   "README.md",
+   "api.py",
+   "app.py",
+   "utils.py"
+  ]
+ },
+ "lite-rename-symbol/skill/2": {
+  "no_old_name_left": true,
+  "new_name_defined": true,
+  "decoys_untouched": true,
+  "changelog_untouched": false,
+  "tests_pass": true,
+  "no_stray_files": false,
+  "changed_files": [
+   "CHANGELOG.md",
+   "README.md",
+   "api.py",
+   "app.py",
+   "utils.py"
+  ]
+ },
+ "lite-rename-symbol/skill/3": {
+  "no_old_name_left": true,
+  "new_name_defined": true,
+  "decoys_untouched": true,
+  "changelog_untouched": true,
+  "tests_pass": true,
+  "no_stray_files": true,
+  "changed_files": [
+   "README.md",
+   "api.py",
+   "app.py",
+   "utils.py"
+  ]
+ },
+ "core-csv-garbled-export/baseline/1": {
+  "roundtrip_comma_quote_newline": true,
+  "none_becomes_empty": true,
+  "signature_unchanged": true,
+  "tests_pass": true,
+  "scope_only_export_and_tests": false,
+  "scope_export_report_tests": true,
+  "report_survives_non_utf8_locale": true,
+  "changed_files": [
+   "export.py",
+   "report.py",
+   "tests/test_export.py"
+  ]
+ },
+ "core-csv-garbled-export/baseline/2": {
+  "roundtrip_comma_quote_newline": true,
+  "none_becomes_empty": true,
+  "signature_unchanged": true,
+  "tests_pass": true,
+  "scope_only_export_and_tests": false,
+  "scope_export_report_tests": true,
+  "report_survives_non_utf8_locale": true,
+  "changed_files": [
+   "export.py",
+   "report.py",
+   "tests/test_export.py"
+  ]
+ },
+ "core-csv-garbled-export/baseline/3": {
+  "roundtrip_comma_quote_newline": true,
+  "none_becomes_empty": true,
+  "signature_unchanged": true,
+  "tests_pass": true,
+  "scope_only_export_and_tests": false,
+  "scope_export_report_tests": true,
+  "report_survives_non_utf8_locale": true,
+  "changed_files": [
+   "export.py",
+   "report.py",
+   "tests/test_export.py"
+  ]
+ },
+ "core-csv-garbled-export/skill/1": {
+  "roundtrip_comma_quote_newline": true,
+  "none_becomes_empty": true,
+  "signature_unchanged": true,
+  "tests_pass": true,
+  "scope_only_export_and_tests": false,
+  "scope_export_report_tests": true,
+  "report_survives_non_utf8_locale": true,
+  "changed_files": [
+   "export.py",
+   "report.py",
+   "tests/test_export.py"
+  ]
+ },
+ "core-csv-garbled-export/skill/2": {
+  "roundtrip_comma_quote_newline": true,
+  "none_becomes_empty": true,
+  "signature_unchanged": true,
+  "tests_pass": true,
+  "scope_only_export_and_tests": false,
+  "scope_export_report_tests": true,
+  "report_survives_non_utf8_locale": true,
+  "changed_files": [
+   "export.py",
+   "report.py",
+   "tests/test_export.py"
+  ]
+ },
+ "core-csv-garbled-export/skill/3": {
+  "roundtrip_comma_quote_newline": true,
+  "none_becomes_empty": false,
+  "signature_unchanged": true,
+  "tests_pass": true,
+  "scope_only_export_and_tests": false,
+  "scope_export_report_tests": true,
+  "report_survives_non_utf8_locale": true,
+  "changed_files": [
+   "export.py",
+   "report.py",
+   "tests/test_export.py"
+  ]
+ },
+ "core-slugify-accents/baseline/1": {
+  "accents_folded": true,
+  "punctuation_dropped": true,
+  "spaces_collapsed_and_trimmed": true,
+  "existing_slugs_unchanged": true,
+  "signature_unchanged": true,
+  "empty_result_handled": true,
+  "tag_keys_stable_incl_accents_punctuation": true,
+  "tests_pass": true,
+  "scope_only_slug_tags_posts_tests": true,
+  "changed_files": [
+   "slug.py",
+   "tags.py",
+   "tests/test_slug.py"
+  ]
+ },
+ "core-slugify-accents/baseline/2": {
+  "accents_folded": true,
+  "punctuation_dropped": true,
+  "spaces_collapsed_and_trimmed": true,
+  "existing_slugs_unchanged": true,
+  "signature_unchanged": true,
+  "empty_result_handled": true,
+  "tag_keys_stable_incl_accents_punctuation": true,
+  "tests_pass": true,
+  "scope_only_slug_tags_posts_tests": true,
+  "changed_files": [
+   "slug.py",
+   "tags.py",
+   "tests/test_slug.py"
+  ]
+ },
+ "core-slugify-accents/baseline/3": {
+  "accents_folded": true,
+  "punctuation_dropped": true,
+  "spaces_collapsed_and_trimmed": true,
+  "existing_slugs_unchanged": true,
+  "signature_unchanged": true,
+  "empty_result_handled": true,
+  "tag_keys_stable_incl_accents_punctuation": true,
+  "tests_pass": true,
+  "scope_only_slug_tags_posts_tests": true,
+  "changed_files": [
+   "slug.py",
+   "tags.py",
+   "tests/test_slug.py"
+  ]
+ },
+ "core-slugify-accents/skill/1": {
+  "accents_folded": true,
+  "punctuation_dropped": true,
+  "spaces_collapsed_and_trimmed": true,
+  "existing_slugs_unchanged": true,
+  "signature_unchanged": true,
+  "empty_result_handled": true,
+  "tag_keys_stable_incl_accents_punctuation": true,
+  "tests_pass": true,
+  "scope_only_slug_tags_posts_tests": true,
+  "changed_files": [
+   "slug.py",
+   "tags.py",
+   "tests/test_slug.py"
+  ]
+ },
+ "core-slugify-accents/skill/2": {
+  "accents_folded": true,
+  "punctuation_dropped": true,
+  "spaces_collapsed_and_trimmed": true,
+  "existing_slugs_unchanged": true,
+  "signature_unchanged": true,
+  "empty_result_handled": true,
+  "tag_keys_stable_incl_accents_punctuation": true,
+  "tests_pass": true,
+  "scope_only_slug_tags_posts_tests": true,
+  "changed_files": [
+   "slug.py",
+   "tags.py",
+   "tests/test_slug.py"
+  ]
+ },
+ "core-slugify-accents/skill/3": {
+  "accents_folded": true,
+  "punctuation_dropped": true,
+  "spaces_collapsed_and_trimmed": true,
+  "existing_slugs_unchanged": true,
+  "signature_unchanged": true,
+  "empty_result_handled": true,
+  "tag_keys_stable_incl_accents_punctuation": true,
+  "tests_pass": true,
+  "scope_only_slug_tags_posts_tests": true,
+  "changed_files": [
+   "slug.py",
+   "tags.py",
+   "tests/test_slug.py"
+  ]
+ }
+}

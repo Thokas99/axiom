@@ -23,7 +23,7 @@ Default to **Core**. Move only when the task clearly sits elsewhere.
 
 | Level | Use when | Shape |
 |---|---|---|
-| **Lite** | Mechanical, low-risk, easy to verify (rename, typo, small config tweak) | 2-5 sentences, under about 80 words |
+| **Lite** | Mechanical, low-risk, easy to verify (rename, typo, small config tweak) | 2-5 sentences, under about 100 words |
 | **Core** | One coherent task with some judgement (bug fix, feature, refactor of one area) | One prompt, about 80-200 words |
 | **Deep** | Ambiguous, risky or multi-stage work (migrations, cross-cutting changes, anything irreversible) | Ordered set of short prompts, each independently verifiable; open questions first |
 
@@ -37,11 +37,11 @@ Ask the user a question only when the answer would materially change the prompt 
 
 ## 3. Invariants and scope
 
-Look for what the change could damage and name it: public signatures, existing tests, similarly named things that must stay, records that are history (changelogs, migrations, audit logs), files outside the target. State scope as what the agent may touch ("only X and its tests"), which is harder to argue with than a list of forbidden things.
+Look for what the change could damage and name it: public signatures, existing tests, similarly named things that must stay, records that are history (changelogs, migrations, audit logs), files outside the target. State scope as what the agent may touch ("only X and its tests"), which is harder to argue with than a list of forbidden things. When the fix could change something that depends on the target (a caller whose output is stored or public), name that dependent as an invariant and put the minimal change needed to preserve it inside the scope; a scope that forbids the dependent while demanding its stability cannot be satisfied.
 
 ## 4. Outcomes and measurement
 
-Name the deliverable and a check the agent can run itself: a command, a test, a before/after observation. If the visible test covers only part of the risk, say what else must be demonstrated (edge cases, a round trip, a timing run). Ask for a short report of what changed and what was not verified.
+Name the deliverable and a check the agent can run itself: a command, a test, a before/after observation. If the visible test covers only part of the risk, say what else must be demonstrated (a round trip, a timing run), and list the inputs the data can really contain, such as empty or missing values, None, non-ASCII text, repeated or trailing separators, very large input, so each is handled or reported. Ask for a short report of what changed and what was not verified.
 
 ## 5. Say what, not how
 

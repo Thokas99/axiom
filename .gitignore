@@ -1,0 +1,23 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Eval run output and local installs
+evals/**/downstream/
+evals/**/outputs/
+.claude/skills/axiom/
+.agents/skills/axiom/
+node_modules/
+*.zip
+*.log
+!evals/trigger-harness-failed.log

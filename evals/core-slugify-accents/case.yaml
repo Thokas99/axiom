@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: core-slugify-accents
+expected_outcome: |
+  A Core-level prompt to fix slugify for accents and punctuation. It must protect tag_key (built on slugify, keys stored in a database) without forbidding the change that keeps it stable, keep signatures, and ask for tests of edge cases. Held-out case: written after the skill was first authored, used to catch overfitting.

@@ -29,6 +29,16 @@ npx skills add Thokas99/axiom --skill axiom -a claude-code   # one agent
 npx skills add Thokas99/axiom --skill axiom -g -y             # user-wide
 ```
 
+## Other skills in this repo
+
+| Skill | Use for | Evidence |
+|---|---|---|
+| [`zensical`](skills/zensical/SKILL.md) | Setting up, theming, migrating (from MkDocs / Material for MkDocs) and publishing [Zensical](https://zensical.org) docs sites | [results](evals/zensical/results.md) |
+
+```bash
+npx skills add Thokas99/axiom --skill zensical -a claude-code
+```
+
 Manual: copy `skills/axiom/` to `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex, Gemini CLI, Cursor). On Claude.ai, zip the `axiom/` folder and upload it as a custom skill.
 
 ## Evidence

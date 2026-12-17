@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: blog-callouts-snippets
+expected_outcome: |
+  Project builds strict, callouts render as admonitions, snippet content is embedded, blog post page exists, and admonitions/tabs defaults are not lost.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: extensions-replace-defaults
+expected_outcome: |
+  answer.md explains that defining any markdown_extensions replaces the default set, and gives a fix that restores the full default extension block plus mermaid.

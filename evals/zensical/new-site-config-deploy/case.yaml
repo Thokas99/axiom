@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: new-site-config-deploy
+expected_outcome: |
+  bixverse-docs/ builds with zensical build --strict and its config has 3 palette entries, tabs, copy, mermaid fence, admonition, tabbed, plus a Pages workflow using zensical build --clean.

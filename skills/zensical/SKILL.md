@@ -207,9 +207,9 @@ Unsupported settings: `hooks`. Custom Jinja using Python calls must be rewritten
 
 Plugin status (check https://zensical.org/docs/compatibility/mkdocs/plugins/ if unsure, it changes):
 
-- Native, no extra install: api-autonav, autorefs, awesome-nav, blog, callouts, exclude, gh-admonitions, git-authors, git-revision-date-localized, glightbox, include-markdown, literate-nav, llmstxt, macros, markdownextradata, meta, meta-descriptions, mike, minify, redirects, rss, social, table-reader, tags, offline, optimize, privacy.
+- Native, no extra install: api-autonav, autorefs, awesome-nav, blog, callouts, exclude, gh-admonitions, git-authors, git-revision-date-localized, glightbox, include-markdown, literate-nav, llmstxt, macros, markdownextradata, meta, meta-descriptions, minify, redirects, rss, social, table-reader, tags, offline, privacy.
 - Different plugin name: audio → `mkdocs-audio`, autoapi → `mkdocs-autoapi`, nav-weight → `mkdocs-nav-weight`, video → `mkdocs-video`.
-- Extra install: mkdocstrings (`pip install mkdocstrings-python`; sources outside the project aren't watched, `watch` ignored), markdown-exec (`markdown-exec[ansi]`).
+- Extra install: mkdocstrings (`pip install mkdocstrings-python`; sources outside the project aren't watched, `watch` ignored), markdown-exec (`markdown-exec[ansi]`), mike (Zensical fork, see Versioning below), optimize (JPEG native; PNG needs `pngquant` on `PATH`).
 - Built in, no entry needed: search, section-index.
 - Planned: git-committers.
 - Unsupported: gen-files (use autoapi/api-autonav or generate before build), open-in-new-tab (add its JS via `extra_javascript`). awesome-pages isn't listed; suggest awesome-nav.
